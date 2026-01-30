@@ -5,105 +5,118 @@ const Footer = () => {
   const [email, setEmail] = useState('');
 
   return (
-    <footer className="relative bg-[#030014] pt-20 pb-10 overflow-hidden border-t border-violet-500/20">
+    <footer className="relative bg-hard-gray pt-24 pb-12 overflow-hidden border-t border-white/5">
       
-      {/* Background Grid (Subtle) */}
-      <div className="absolute inset-0 z-0 opacity-20 pointer-events-none bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+      {/* Background Grid - Industrial Texture */}
+      <div className="absolute inset-0 z-0 opacity-[0.03] pointer-events-none bg-[linear-gradient(to_right,#ffffff12_1px,transparent_1px),linear-gradient(to_bottom,#ffffff12_1px,transparent_1px)] bg-[size:32px_32px]"></div>
       
-      {/* Top Gradient Line */}
-      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-cyan-500 to-transparent shadow-[0_0_10px_rgba(34,211,238,0.5)]"></div>
+      {/* Top Warning Line - Safety Orange */}
+      <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-overclock-orange to-transparent"></div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-16 mb-20">
           
-          {/* COLUMN 1: BRANDING */}
-          <div className="md:col-span-5 space-y-6">
-            <h2 className="text-3xl font-orbitron font-bold text-white tracking-wider">
-              TECH<span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-violet-500">FEST</span>
-              <span className="text-xs ml-2 align-top text-gray-500 font-mono">v2.0</span>
-            </h2>
-            <p className="text-indigo-200/60 text-sm leading-relaxed max-w-sm font-mono">
-              // The protocol for the next generation of innovators.
+          {/* COLUMN 1: BRANDING - THE MONOLITH */}
+          <div className="md:col-span-5 space-y-8">
+            <div className="flex items-end gap-3">
+               <h2 className="text-5xl font-bebas font-bold text-white tracking-widest leading-none">
+                 THE_<span className="text-overclock-orange italic">OC</span>
+               </h2>
+               <span className="text-[10px] text-data-blue font-mono mb-1 animate-pulse">[ v4.0.0_STABLE ]</span>
+            </div>
+            
+            <p className="text-gray-500 text-sm leading-relaxed max-w-sm font-mono border-l-2 border-white/10 pl-4">
+              {`// `} HIGH-PERFORMANCE HACKING PROTOCOL.
               <br />
-              // Join the network. Break the code.
+              {`// `} ESTABLISHED_2026. LATEST_BUILD: 31-01-26.
+              <br />
+              {`// `} SYSTEM_STATUS: UNLOCKED.
             </p>
             
-            {/* Social Hexagons */}
-            <div className="flex gap-4">
+            {/* Social Terminals */}
+            <div className="flex gap-3">
               {[FaTwitter, FaGithub, FaInstagram, FaLinkedin].map((Icon, i) => (
-                <a key={i} href="#" className="group relative w-10 h-10 flex items-center justify-center bg-white/5 border border-white/10 rounded-lg hover:border-cyan-400 hover:bg-cyan-400/10 transition-all duration-300">
-                  <Icon size={18} className="text-gray-400 group-hover:text-cyan-400 transition-colors" />
-                  {/* Glitch overlay on hover */}
-                  <div className="absolute inset-0 bg-cyan-400/20 blur-md opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <a key={i} href="#" className="group relative w-12 h-12 flex items-center justify-center bg-panel border border-white/5 hover:border-overclock-orange transition-all duration-300">
+                  <Icon size={20} className="text-gray-600 group-hover:text-white transition-colors z-10" />
+                  {/* Industrial corner accent on hover */}
+                  <div className="absolute top-0 right-0 w-2 h-2 bg-overclock-orange opacity-0 group-hover:opacity-100 transition-opacity"></div>
                 </a>
               ))}
             </div>
           </div>
 
-          {/* COLUMN 2: LINKS (Matrix Style) */}
+          {/* COLUMN 2: DIRECTORY (Terminal Style) */}
           <div className="md:col-span-3">
-            <h3 className="text-white font-orbitron font-bold mb-6 text-sm tracking-widest border-l-2 border-fuchsia-500 pl-3 uppercase">
-              System Navigation
+            <h3 className="text-white font-bebas text-xl mb-8 tracking-widest flex items-center gap-2">
+               <span className="w-1.5 h-1.5 bg-data-blue"></span>
+               DIRECTORY
             </h3>
-            <ul className="space-y-3">
-              {['About Protocol', 'Event Tracks', 'Timeline', 'Sponsors', 'FAQ'].map((item) => (
+            <ul className="space-y-4">
+              {['About_Specs', 'Hack_Tracks', 'System_Log', 'Sponsors_v2', 'FAQ_Debug'].map((item) => (
                 <li key={item}>
-                  <a href="#" className="group flex items-center text-sm text-gray-400 hover:text-white transition-colors font-mono">
-                    <span className="w-0 overflow-hidden group-hover:w-4 transition-all duration-300 text-fuchsia-500 mr-0 group-hover:mr-2">{`>`}</span>
-                    {item}
+                  <a href="#" className="group flex items-center text-xs text-gray-500 hover:text-white transition-colors font-mono tracking-tighter">
+                    <span className="text-overclock-orange opacity-0 group-hover:opacity-100 transition-all mr-0 group-hover:mr-2">0x</span>
+                    {item.toUpperCase()}
                   </a>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* COLUMN 3: NEWSLETTER (Command Line) */}
+          {/* COLUMN 3: UPLINK (Command Input) */}
           <div className="md:col-span-4">
-            <h3 className="text-white font-orbitron font-bold mb-6 text-sm tracking-widest border-l-2 border-cyan-500 pl-3 uppercase">
-              Establish Uplink
+            <h3 className="text-white font-bebas text-xl mb-8 tracking-widest flex items-center gap-2">
+               <span className="w-1.5 h-1.5 bg-overclock-orange"></span>
+               ESTABLISH_UPLINK
             </h3>
-            <div className="relative">
-              <div className="absolute -inset-0.5 bg-gradient-to-r from-cyan-500 to-violet-500 opacity-30 blur rounded-lg"></div>
-              <div className="relative bg-[#0a051e] border border-white/10 rounded-lg p-1 flex items-center">
-                <span className="pl-3 text-cyan-500 font-mono text-sm">{`$`}</span>
+            <div className="relative group">
+              <div className="relative bg-panel border border-white/10 p-2 flex items-center group-focus-within:border-data-blue transition-colors">
+                <span className="pl-3 text-data-blue font-mono text-sm">{`ROOT@OC:~$`}</span>
                 <input 
                   type="email" 
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="enter_email_address..."
-                  // FIX: Added outline-none and focus:outline-none to prevent the browser white box
-                  className="w-full bg-transparent border-none outline-none focus:outline-none focus:ring-0 text-white font-mono text-sm px-3 placeholder:text-gray-600"
+                  placeholder="enter_auth_email..."
+                  className="w-full bg-transparent border-none outline-none focus:outline-none focus:ring-0 text-white font-mono text-xs px-3 placeholder:text-gray-700"
                 />
-                <button className="p-2 bg-white/5 hover:bg-cyan-500/20 text-gray-400 hover:text-cyan-400 rounded transition-all">
+                <button className="p-3 bg-white/5 hover:bg-overclock-orange text-gray-500 hover:text-white transition-all">
                   <FaArrowRight size={14} />
                 </button>
               </div>
             </div>
-            <p className="mt-4 text-[10px] text-gray-500 font-mono">
-              * By subscribing, you agree to join our encrypted network channel.
+            <p className="mt-4 text-[9px] text-gray-600 font-mono leading-tight">
+              * BY INITIALIZING UPLINK, YOU CONSENT TO COMPILER-LEVEL NOTIFICATIONS AND DATA TELEMETRY.
             </p>
           </div>
         </div>
 
-        {/* BOTTOM BAR */}
-        <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-xs text-gray-600 font-mono">
-            © 2026 TECHFEST INC. [ALL RIGHTS RESERVED]
-          </p>
+        {/* BOTTOM TELEMETRY BAR */}
+        <div className="pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
+          <div className="flex flex-col md:flex-row items-center gap-6">
+            <p className="text-[10px] text-gray-600 font-mono tracking-widest">
+              © 2026 OVERCLOCK_SYSTEMS_INTL // [ 42.124.09.1 ]
+            </p>
+            <div className="hidden md:block h-4 w-px bg-white/5"></div>
+            <div className="flex items-center gap-2">
+               <div className="w-2 h-2 bg-data-blue rounded-full"></div>
+               <span className="text-[9px] font-mono text-gray-500 uppercase">Latency: 14ms</span>
+            </div>
+          </div>
           
-          <div className="flex items-center gap-6">
-             {/* Status Indicator */}
-             <div className="flex items-center gap-2 px-3 py-1 bg-white/5 rounded-full border border-white/5">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
-                </span>
-                <span className="text-[10px] font-mono text-green-400 uppercase tracking-wider">System Standby</span>
+          <div className="flex items-center gap-8">
+             {/* Security Status */}
+             <div className="flex items-center gap-3 px-4 py-1.5 bg-panel border border-white/5">
+                <div className="flex gap-1">
+                   <div className="w-1 h-3 bg-overclock-orange"></div>
+                   <div className="w-1 h-3 bg-overclock-orange/30"></div>
+                   <div className="w-1 h-3 bg-overclock-orange/10"></div>
+                </div>
+                <span className="text-[10px] font-mono text-white font-bold uppercase tracking-widest">SEC_VERIFIED</span>
              </div>
              
-             <div className="flex gap-4 text-[10px] text-gray-500 font-mono uppercase">
-                <a href="#" className="hover:text-white transition-colors">Privacy_Config</a>
-                <a href="#" className="hover:text-white transition-colors">Terms_Of_Use</a>
+             <div className="flex gap-6 text-[9px] text-gray-500 font-mono uppercase tracking-widest">
+                <a href="#" className="hover:text-data-blue transition-colors underline decoration-white/5 underline-offset-4">PRIVACY_CONFIG</a>
+                <a href="#" className="hover:text-data-blue transition-colors underline decoration-white/5 underline-offset-4">TERMS_OF_USE</a>
              </div>
           </div>
         </div>

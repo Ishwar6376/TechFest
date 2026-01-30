@@ -3,7 +3,7 @@ import { scheduleData } from '../../data/mockData';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import CyberBackground from '../ui/CyberBackground'; // Adjust path if needed
+import { Terminal, Clock, MapPin } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -13,138 +13,132 @@ const Schedule = () => {
 
   useGSAP(() => {
     const tl = gsap.timeline({
-        scrollTrigger: {
-            trigger: container.current,
-            start: "top 70%",
-            end: "bottom 20%",
-            toggleActions: "play none none reverse"
-        }
+      scrollTrigger: {
+        trigger: container.current,
+        start: "top 70%",
+        end: "bottom 20%",
+        toggleActions: "play none none reverse"
+      }
     });
 
-    // 1. Animate the Title
-    tl.fromTo(".schedule-title", 
-        { y: -50, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.8, ease: "back.out(1.7)" }
+    // 1. Animate Header Elements
+    tl.fromTo(".schedule-header-item", 
+      { y: 30, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.6, stagger: 0.2, ease: "power2.out" }
     );
 
-    // 2. Animate the Central Line growing
+    // 2. Animate the Vertical "Power Line"
     tl.fromTo(lineRef.current,
-        { scaleY: 0, transformOrigin: "top" },
-        { scaleY: 1, duration: 1.5, ease: "expo.out" },
-        "-=0.5"
+      { scaleY: 0, transformOrigin: "top" },
+      { scaleY: 1, duration: 1.2, ease: "expo.out" },
+      "-=0.4"
     );
 
-    // 3. Stagger in the items
-    gsap.utils.toArray('.timeline-item').forEach((item, i) => {
-        const direction = i % 2 === 0 ? -1 : 1;
-        const isMobile = window.innerWidth < 768;
-        
-        // On mobile, always slide from right. On desktop, alternate.
-        const xOffset = isMobile ? 50 : 100 * direction;
-
-        gsap.fromTo(item,
-            { opacity: 0, x: xOffset },
-            {
-                opacity: 1,
-                x: 0,
-                duration: 0.8,
-                ease: "power3.out",
-                scrollTrigger: {
-                    trigger: item,
-                    start: "top 85%",
-                    toggleActions: "play none none reverse"
-                }
-            }
-        );
+    // 3. Staggered reveal for Timeline Blocks
+    gsap.utils.toArray('.timeline-block').forEach((block) => {
+      gsap.fromTo(block,
+        { opacity: 0, clipPath: "inset(0% 0% 100% 0%)" },
+        {
+          opacity: 1,
+          clipPath: "inset(0% 0% 0% 0%)",
+          duration: 0.7,
+          ease: "power2.inOut",
+          scrollTrigger: {
+            trigger: block,
+            start: "top 85%",
+            toggleActions: "play none none reverse"
+          }
+        }
+      );
     });
 
   }, { scope: container });
 
   return (
-    <CyberBackground id="schedule" className="py-24">
-      {/* Container div to hold the GSAP scope ref */}
+    <section id="schedule" className="py-32 bg-hard-gray relative overflow-hidden">
+      {/* Background Data Stream (Visual Only) */}
+      <div className="absolute right-0 top-0 h-full w-32 opacity-[0.03] font-mono text-[10px] overflow-hidden whitespace-nowrap leading-none select-none pointer-events-none">
+        {Array(100).fill("0xCC_FF_88_22_00_AA_BB_11").map((val, i) => <div key={i}>{val}</div>)}
+      </div>
+
       <div ref={container} className="max-w-6xl mx-auto px-6 relative z-10">
         
-        {/* Header */}
-        <div className="mb-20 text-center schedule-title">
-            <div className="inline-flex items-center gap-2 mb-2">
-                <span className="w-2 h-2 bg-fuchsia-500 rounded-full animate-pulse"></span>
-                <span className="text-fuchsia-500 text-xs font-mono tracking-[0.3em] uppercase">System Sequence</span>
-            </div>
-            <h2 className="text-4xl md:text-6xl font-orbitron font-bold text-white relative inline-block">
-                EVENT TIMELINE
-                {/* Decorative underline */}
-                <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 w-2/3 h-1 bg-gradient-to-r from-transparent via-violet-500 to-transparent"></div>
-            </h2>
+        {/* Header Section */}
+        <div className="mb-24 flex flex-col items-center">
+          <div className="schedule-header-item flex items-center gap-3 mb-4">
+            <span className="h-[2px] w-12 bg-overclock-orange"></span>
+            <span className="text-overclock-orange font-mono text-xs font-bold tracking-[0.4em] uppercase">Operations Timeline</span>
+            <span className="h-[2px] w-12 bg-overclock-orange"></span>
+          </div>
+          <h2 className="schedule-header-item text-6xl md:text-8xl font-bebas text-white tracking-wider">
+            SYSTEM_<span className="text-data-blue">SEQUENCE</span>
+          </h2>
         </div>
         
         <div className="relative">
-          {/* Central Vertical Line (The Spine) */}
+          {/* Central Power Line */}
           <div 
             ref={lineRef}
-            className="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-transparent via-violet-500/50 to-transparent md:-translate-x-1/2 z-0"
+            className="absolute left-6 md:left-1/2 top-0 bottom-0 w-[4px] bg-panel border-x border-white/5 md:-translate-x-1/2 z-0"
           >
-             {/* Laser Scanning Effect */}
-             <div className="absolute w-full h-[20%] bg-gradient-to-b from-transparent via-cyan-400 to-transparent blur-sm animate-scan"></div>
+             {/* Data Pulse Effect */}
+             <div className="absolute w-full h-32 bg-gradient-to-b from-transparent via-overclock-orange to-transparent animate-pulse-down"></div>
           </div>
 
-          <div className="space-y-12 md:space-y-24">
+          <div className="space-y-16 md:space-y-32">
             {scheduleData.map((item, index) => (
               <div 
                 key={index} 
-                className={`timeline-item relative flex items-center md:justify-between ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}
+                className={`timeline-block relative flex items-start md:justify-between ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}
               >
                 
-                {/* Center Node (The Dot) */}
-                <div className="absolute left-4 md:left-1/2 -translate-x-1/2 w-8 h-8 z-20 flex items-center justify-center">
-                    <div className="w-3 h-3 bg-violet-950 border border-cyan-400 rounded-full shadow-[0_0_10px_rgba(34,211,238,0.8)] relative">
-                        {/* Ping effect */}
-                        <div className="absolute inset-0 bg-cyan-400 rounded-full animate-ping opacity-75"></div>
+                {/* Connection Node (Industrial Bolt) */}
+                <div className="absolute left-6 md:left-1/2 -translate-x-1/2 w-12 h-12 z-20 flex items-center justify-center">
+                    <div className="w-4 h-4 bg-hard-gray border-2 border-data-blue rotate-45 flex items-center justify-center">
+                      <div className="w-1.5 h-1.5 bg-data-blue animate-ping"></div>
                     </div>
-                    {/* Outer Ring */}
-                    <div className="absolute inset-0 border border-violet-500/30 rounded-full w-full h-full animate-[spin_4s_linear_infinite]"></div>
                 </div>
 
-                {/* Spacer for Mobile (pushes content right) */}
-                <div className="w-12 md:hidden shrink-0"></div>
+                {/* Mobile Spacer */}
+                <div className="w-16 md:hidden shrink-0"></div>
 
-                {/* Content Card */}
-                <div className="w-full md:w-[45%] group perspective-1000">
-                  <div className="relative bg-[#0a051e]/80 backdrop-blur-md border border-white/10 p-6 rounded-xl hover:bg-white/5 transition-all duration-300 hover:border-violet-500/50 hover:shadow-[0_0_30px_rgba(139,92,246,0.15)] group-hover:-translate-y-1">
+                {/* Technical Content Card */}
+                <div className="w-full md:w-[42%] group">
+                  <div className="relative bg-panel border border-white/10 p-8 clip-path-panel hover:border-overclock-orange/50 transition-all duration-300">
                     
-                    {/* Tech Corners */}
-                    <div className="absolute top-0 right-0 w-4 h-4 border-t border-r border-violet-500/50 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                    <div className="absolute bottom-0 left-0 w-4 h-4 border-b border-l border-violet-500/50 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-
-                    {/* Header: Phase & Time */}
-                    <div className="flex justify-between items-start mb-4 border-b border-white/5 pb-3">
-                        <div className="flex flex-col">
-                             <span className="text-[10px] text-fuchsia-400 font-mono tracking-widest uppercase mb-1">
-                                Phase 0{index + 1}
-                             </span>
-                             <h3 className="text-xl md:text-2xl font-bold text-white font-orbitron group-hover:text-cyan-200 transition-colors">
-                                {item.title}
-                             </h3>
-                        </div>
-                        <div className="bg-violet-500/10 px-3 py-1 rounded border border-violet-500/20 text-cyan-300 font-mono text-sm shadow-[0_0_10px_rgba(139,92,246,0.2)]">
-                            {item.time}
-                        </div>
+                    {/* Corner Tag */}
+                    <div className="absolute top-0 right-0 px-3 py-1 bg-white/5 text-[10px] font-mono text-gray-500 border-b border-l border-white/10">
+                      MOD_0{index + 1}
                     </div>
 
-                    {/* Body */}
-                    <p className="text-gray-400 text-sm leading-relaxed mb-3 font-light">
-                        {item.description || "Join us for this segment as we dive deep into the mechanics of the future."}
+                    {/* Meta Info: Time & Phase */}
+                    <div className="flex items-center gap-4 mb-6">
+                        <div className="flex items-center gap-2 px-3 py-1 bg-overclock-orange/10 border border-overclock-orange/20 rounded-sm">
+                            <Clock size={12} className="text-overclock-orange" />
+                            <span className="text-overclock-orange font-mono text-xs font-bold">{item.time}</span>
+                        </div>
+                        <div className="h-px flex-1 bg-white/5"></div>
+                    </div>
+
+                    <h3 className="text-3xl font-bebas text-white mb-4 tracking-tight group-hover:text-data-blue transition-colors">
+                      {item.title}
+                    </h3>
+
+                    <p className="text-gray-500 font-mono text-xs leading-relaxed mb-8">
+                      {`// `}{item.description || "Segment execution initiated. Processing logic parameters for optimized output."}
                     </p>
 
-                    {/* Location / Footer */}
-                    <div className="flex items-center gap-2 text-xs text-indigo-300/60 font-mono uppercase">
-                        <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                        </svg>
-                        {item.location || "Main Mainframe"}
+                    {/* Footer: Location & Action */}
+                    <div className="flex justify-between items-center border-t border-white/5 pt-6">
+                        <div className="flex items-center gap-2 text-[10px] text-gray-400 font-mono uppercase tracking-tighter">
+                            <MapPin size={10} className="text-data-blue" />
+                            {item.location || "CORE_SECTOR_01"}
+                        </div>
+                        <div className="flex gap-1">
+                          <div className="w-1.5 h-1.5 bg-white/10"></div>
+                          <div className="w-1.5 h-1.5 bg-overclock-orange"></div>
+                        </div>
                     </div>
-
                   </div>
                 </div>
 
@@ -154,19 +148,20 @@ const Schedule = () => {
         </div>
       </div>
       
-      {/* Custom Keyframe for the laser scan */}
       <style>{`
-        @keyframes scan {
-            0% { top: 0%; opacity: 0; }
-            10% { opacity: 1; }
-            90% { opacity: 1; }
-            100% { top: 100%; opacity: 0; }
+        .clip-path-panel {
+          clip-path: polygon(0 0, 95% 0, 100% 15%, 100% 100%, 5% 100%, 0 85%);
         }
-        .animate-scan {
-            animation: scan 3s linear infinite;
+        @keyframes pulse-down {
+          0% { top: -10%; opacity: 0; }
+          50% { opacity: 1; }
+          100% { top: 110%; opacity: 0; }
+        }
+        .animate-pulse-down {
+          animation: pulse-down 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
         }
       `}</style>
-    </CyberBackground>
+    </section>
   );
 };
 

@@ -1,27 +1,26 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Syne:wght@400;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;500;800&family=Bebas+Neue&display=swap');
 
 @import "tailwindcss";
 @import "tw-animate-css";
 
 @theme {
-  --font-syne: "Syne", sans-serif;
-  --font-space: "Space Grotesk", sans-serif;
+  --font-bebas: "Bebas Neue", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
 
-  /* Bio-Futuristic Palette */
-  --color-eco-black: #040d04;
-  --color-eco-deep: #061606;
-  --color-bio-green: #00ff66;
-  --color-moss: #1a3d1a;
-  --color-glow: rgba(0, 255, 102, 0.4);
+  /* Industrial Hackathon Palette */
+  --color-hard-gray: #0d0d0d;
+  --color-panel: #161616;
+  --color-overclock-orange: #ff4d00;
+  --color-data-blue: #00e5ff;
 }
 
 body {
-  background-color: var(--color-eco-black);
-  color: #e2f2e2;
-  font-family: var(--font-space);
+  background-color: var(--color-hard-gray);
+  color: #d1d1d1;
+  font-family: var(--font-mono);
   overflow-x: hidden;
+  background-image: radial-gradient(#1a1a1a 1px, transparent 1px);
+  background-size: 32px 32px;
 }
 
-/* Hide scrollbar but keep functionality */
 ::-webkit-scrollbar { display: none; }
-html { -ms-overflow-style: none; scrollbar-width: none; }

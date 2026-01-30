@@ -1,46 +1,49 @@
 import React, { useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
-import { Leaf, ArrowRight } from 'lucide-react';
+import { Terminal, Cpu } from 'lucide-react';
 
 const Hero = () => {
   const container = useRef();
 
   useGSAP(() => {
     const tl = gsap.timeline();
-    tl.from(".hero-title span", { y: 120, stagger: 0.1, duration: 1, ease: "power4.out" })
-      .from(".hero-sub", { opacity: 0, y: 20, duration: 0.8 }, "-=0.5")
-      .from(".bio-ring", { scale: 0, opacity: 0, duration: 1.5, ease: "elastic.out(1, 0.5)" }, "-=1");
+    tl.from(".glitch-title", { skewX: 20, opacity: 0, duration: 0.2, stagger: 0.1 })
+      .from(".stats-bar", { scaleX: 0, duration: 1, ease: "expo.out" })
+      .from(".cta-btn", { y: 50, opacity: 0, duration: 0.5 }, "-=0.5");
   }, { scope: container });
 
   return (
-    <section ref={container} className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_center,_#0a210a_0%,_#040d04_100%)]">
-      {/* Decorative Bio-Rings */}
-      <div className="bio-ring absolute w-[500px] h-[500px] border border-bio-green/10 rounded-full animate-[spin_20s_linear_infinite]"></div>
-      <div className="bio-ring absolute w-[700px] h-[700px] border border-bio-green/5 rounded-full animate-[spin_30s_linear_infinite_reverse]"></div>
+    <section ref={container} className="relative min-h-screen flex flex-col items-center justify-center bg-hard-gray px-6">
+      {/* Background Grid Elements */}
+      <div className="absolute top-20 left-20 opacity-10 font-mono text-xs hidden lg:block text-data-blue">
+        {Array(10).fill("01011001 11010101 00101010").map((line, i) => <div key={i}>{line}</div>)}
+      </div>
 
-      <div className="relative z-10 text-center px-6">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-bio-green/20 bg-bio-green/5 backdrop-blur-xl mb-6">
-          <Leaf className="w-3 h-3 text-bio-green animate-pulse" />
-          <span className="text-[10px] font-bold tracking-[0.3em] text-bio-green uppercase font-space">Protocol: Regeneration</span>
+      <div className="relative z-10 text-center">
+        <div className="stats-bar flex items-center gap-4 px-4 py-2 border-l-4 border-overclock-orange bg-panel mb-8">
+          <Cpu className="text-overclock-orange w-5 h-5" />
+          <span className="text-xs font-bold tracking-widest text-white uppercase">SYSTEM_STATUS: OVERCLOCKED_ACTIVE</span>
         </div>
 
-        <h1 className="hero-title text-7xl md:text-9xl font-extrabold font-syne leading-none tracking-tighter text-white mb-8">
-          <div className="overflow-hidden"><span>ROOTING</span></div>
-          <div className="overflow-hidden text-transparent bg-clip-text bg-gradient-to-r from-bio-green to-emerald-300 italic"><span>THE_FUTURE</span></div>
+        <h1 className="glitch-title text-8xl md:text-[12rem] font-bebas leading-[0.85] text-white mb-6">
+          THE <span className="text-overclock-orange italic">OVERCLOCK</span>
         </h1>
 
-        <p className="hero-sub text-lg md:text-xl text-emerald-100/60 max-w-2xl mx-auto font-light leading-relaxed mb-10">
-          Where biology meets bits. Join the world's first bio-synthetic hackathon to solve planetary challenges through organic code.
+        <p className="max-w-xl mx-auto text-sm md:text-base text-gray-500 font-mono mb-12 border-y border-white/5 py-4">
+          <span className="text-data-blue">{`>> `}</span> 48 Hours. Zero Latency. Build the impossible or crash trying. The compiler is waiting.
         </p>
 
-        <div className="hero-sub flex flex-col sm:flex-row items-center justify-center gap-6">
-          <button className="px-10 py-4 bg-bio-green text-eco-black font-bold font-syne hover:shadow-[0_0_30px_rgba(0,255,102,0.4)] transition-all duration-300 rounded-full flex items-center gap-2">
-            INITIALIZE GROWTH <ArrowRight size={18} />
+        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+          <button className="cta-btn group relative px-12 py-5 bg-overclock-orange text-white font-bold font-bebas text-2xl overflow-hidden">
+            <span className="relative z-10">INITIALIZE_BUILD</span>
+            <div className="absolute inset-0 bg-white transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300 opacity-20"></div>
           </button>
-          <button className="px-10 py-4 border border-white/10 hover:border-bio-green/50 text-white font-syne rounded-full transition-colors">
-            VIEW MANIFESTO
-          </button>
+          
+          <div className="flex items-center gap-2 text-[10px] text-data-blue">
+            <Terminal size={14} />
+            <span className="animate-pulse">WAITING_FOR_INPUT...</span>
+          </div>
         </div>
       </div>
     </section>

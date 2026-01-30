@@ -2,28 +2,39 @@
 import { useEffect } from 'react';
 import Lenis from 'lenis';
 
+/**
+ * THE OVERCLOCK - Precise Motion Controller
+ * Adjusted for mechanical, high-performance scrolling physics.
+ */
 const SmoothScroll = ({ children }) => {
   useEffect(() => {
     const lenis = new Lenis({
-      duration: 1.5,
+      // Reduced duration for a snappier, "overclocked" response
+      duration: 1.2,
+      // Sharper easing curve to mimic mechanical acceleration/deceleration
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), 
       direction: 'vertical',
       gestureDirection: 'vertical',
       smooth: true,
-      mouseMultiplier: 1, 
+      // Precision multipliers for industrial control feel
+      mouseMultiplier: 0.9, 
       smoothTouch: false, 
-      touchMultiplier: 2,
+      touchMultiplier: 1.5,
+      infinite: false,
     });
 
+    // Integrated Request Animation Frame loop
     function raf(time) {
       lenis.raf(time);
       requestAnimationFrame(raf);
     }
 
-    requestAnimationFrame(raf);
+    const rafId = requestAnimationFrame(raf);
 
+    // Terminal Cleanup Protocol
     return () => {
       lenis.destroy();
+      cancelAnimationFrame(rafId);
     };
   }, []);
 

@@ -1,7 +1,6 @@
 "use client";
 
-import { cn } from "@/lib/utils";
-
+import { cn } from "../../lib/utils"; //
 import React, {
   createContext,
   useState,
@@ -39,10 +38,11 @@ export const CardContainer = ({
     setIsMouseEntered(false);
     containerRef.current.style.transform = `rotateY(0deg) rotateX(0deg)`;
   };
+
   return (
     <MouseEnterContext.Provider value={[isMouseEntered, setIsMouseEntered]}>
       <div
-        className={cn("py-20 flex items-center justify-center", containerClassName)}
+        className={cn("py-10 flex items-center justify-center", containerClassName)}
         style={{
           perspective: "1000px",
         }}>
@@ -72,7 +72,9 @@ export const CardBody = ({
   return (
     <div
       className={cn(
-        "h-96 w-96 [transform-style:preserve-3d]  [&>*]:[transform-style:preserve-3d]",
+        "h-auto w-auto [transform-style:preserve-3d] [&>*]:[transform-style:preserve-3d]",
+        "bg-panel border border-white/10 p-8", // Matching Industrial theme
+        "clip-path-panel", // Technical angled corners
         className
       )}>
       {children}
@@ -118,7 +120,6 @@ export const CardItem = ({
   );
 };
 
-// Create a hook to use the context
 export const useMouseEnter = () => {
   const context = useContext(MouseEnterContext);
   if (context === undefined) {
